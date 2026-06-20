@@ -57,8 +57,6 @@ class GenerateGraph:
                 min_id = i 
         return min_id
     
-    
-
     def draw_lines(self) -> list[tuple[tuple[float, float], tuple[float, float]]]:
         """
         Generuje krawędzie grafu planarnego, zachowując brak przecięć linii.
@@ -95,8 +93,8 @@ class GenerateGraph:
                     break 
             else:
                active_nodes.remove(x_idx)
-                
-        return moves
+        print(self.adj_list)
+        return moves, self.adj_list
     
     def _is_colide(self, new_line: tuple[tuple[float, float], tuple[float, float]], existent_lines: list) -> bool:
         """Sprawdza, czy nowa krawędź przecina się z którąkolwiek z istniejących w grafie.
@@ -215,7 +213,7 @@ if __name__ == "__main__":
     points = graph.points.copy()
     start = graph.start
     rd.seed(None)
-    moves = graph.draw_lines()
+    moves, connections = graph.draw_lines()
 
     visualization = GraphVisualization(
         original_points=points,
