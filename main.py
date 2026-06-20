@@ -1,4 +1,4 @@
-import graph_gen as gg, backtracking_solver as bs, time_compare as tc, visualize as vis
+import graph_gen as gg, backtracking_solver as bs, local_min_solver as lms, visualize as vis
 
 if __name__ == "__main__":
     N_NODES = 6

@@ -10,7 +10,6 @@ class GenerateGraph:
         Args:
             n (int): liczba wierzchołków do wygenerowania
         """
-
         self.n = n
         self.points = self._generate_points()
         self.start = rd.choice(self.points)
@@ -157,21 +156,3 @@ class GenerateGraph:
         if o1 != o2 and o3 != o4: return True
 
         return False
-
-
-class GraphVisualization:
-    def __init__(self, 
-                 original_points: list[tuple[float, float]], 
-                 start: tuple[float, float], 
-                 moves: list[tuple[tuple[float, float], tuple[float, float]]]):
-        """
-        Inicjalizuje obiekt wizualizacji grafu.
-
-        Args:
-            original_points (list[tuple[float, float]]): Lista wszystkich współrzędnych wierzchołków grafu.
-            start (tuple[float, float]): Współrzędne wierzchołka, który został wybrany jako punkt początkowy.
-            moves (list[tuple]): Lista krawędzi grafu, gdzie każda krawędź to para punktów ((x1, y1), (x2, y2)).
-        """
-        self.points = original_points
-        self.start = start
-        self.moves = moves
