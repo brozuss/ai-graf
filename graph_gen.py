@@ -36,27 +36,7 @@ class GenerateGraph:
             float: odległość tych punktów
         """
         return pow(pow(point1[0]-point2[0], 2) + pow(point1[1]-point2[1], 2),0.5)
-    
-    def closest_neighbour(self, starter: tuple[float, float], possible_points: list[tuple[float, float]] ) -> int:
-        """Szuka index punktu znajdujący się najbliżej punktu startowego.
-
-        Args: 
-            starter (tuple[float, float]): Punkt, dla którego szukamy sąsiada.
-            possible_points (list[tuple[float, float]]): Lista dostępnych punktów w grafie.
-
-        Returns: 
-            int: Indeks najbliższego punktu w liście 'possible_point'.
-        """
-        min_id = 0
-        min_dist = self.calc_distance(starter, possible_points[min_id])
-        for i in range(1, len(possible_points)):
-            dist = self.calc_distance(starter, possible_points[i])
-            if dist < min_dist: 
-                min_dist = dist
-                min_id = i 
-        return min_id
-    
-    
+        
 
     def draw_lines(self) -> list[tuple[tuple[float, float], tuple[float, float]]]:
         """
